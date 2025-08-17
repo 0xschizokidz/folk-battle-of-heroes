@@ -1,0 +1,66 @@
+/* Card Container Grid Layout */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    margin: 20px 0;
+  }
+  
+  /* Team Labels (Enemy/Your Team) */
+  .team-label {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.3); /* Semi-transparent background */
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1.2rem;
+  }
+  
+  /* Individual Card Style */
+  .card {
+    background: black;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    width: 200px;
+    text-align: center;
+    position: relative; /* For health bar positioning */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  }
+  
+  /* Rarity Borders */
+  .card-rare {
+    border: 2px solid blue;
+    box-shadow: 0 0 10px blue;
+  }
+  
+  .card-legendary {
+    border: 2px solid gold;
+    box-shadow: 0 0 10px gold;
+  }
+  
+  .card-common {
+    border: 2px solid gray;
+    box-shadow: 0 0 5px gray;
+  }
+  
+  /* Health Bar */
+  .health-bar {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 80%;
+    height: 10px;
+    background: red; /* Health bar base */
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+  .health-bar-inner {
+    height: 100%;
+    background: green; /* Health remaining */
+    transition: width 0.3s ease-in-out; /* Smooth health bar animation */
+  }
+  

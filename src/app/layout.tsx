@@ -1,92 +1,25 @@
-import "@/once-ui/styles/index.scss";
-import "@/once-ui/tokens/index.scss";
+import '@once-ui-system/core/css/styles.css';
+import '@once-ui-system/core/css/tokens.css';
+import '@/resources/custom.css'
 
 import classNames from "classnames";
-import { headers } from "next/headers";
-import { Metadata } from "next";
 
-import { baseURL, style, meta, og, schema, social } from "@/once-ui/resources/config";
-import { Background, Column, Flex, ToastProvider } from "@/once-ui/components";
+import { baseURL, meta, fonts, effects, style, dataStyle } from "@/resources/once-ui.config";
+import { Meta, Schema,  Column, Flex, opacity, SpacingToken, Background} from "@once-ui-system/core";
+import { Providers } from '../app/components/Providers';
 
-import { Inter } from "next/font/google";
-import { Roboto_Mono } from "next/font/google";
-
-const primary = Inter({
-  variable: "--font-primary",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const code = Roboto_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-type FontConfig = {
-  variable: string;
-};
-
-/*
-	Replace with code for secondary and tertiary fonts
-	from https://once-ui.com/customize
-*/
-const secondary: FontConfig | undefined = undefined;
-const tertiary: FontConfig | undefined = undefined;
-/*
- */
-
-export async function generateMetadata(): Promise<Metadata> {
-  const host = (await headers()).get("host");
-  const metadataBase = host ? new URL(`https://${host}`) : undefined;
-
-  return {
-    title: meta.title,
-    description: meta.description,
-    openGraph: {
-      title: og.title,
-      description: og.description,
-      url: "https://" + baseURL,
-      images: [
-				{
-					url: og.image,
-					alt: og.title,
-				},
-			],
-      type: og.type as
-        | "website"
-        | "article"
-        | "book"
-        | "profile"
-        | "music.song"
-        | "music.album"
-        | "music.playlist"
-        | "music.radio_station"
-        | "video.movie"
-        | "video.episode"
-        | "video.tv_show"
-        | "video.other",
-    },
-    twitter: {
-			card: 'summary_large_image',
-			title: og.title,
-			description: og.description,
-			images: [og.image],
-		},
-    metadataBase,
-  };
+export async function generateMetadata() {
+  return Meta.generate({
+    title: meta.home.title,
+    description: meta.home.description,
+    baseURL: baseURL,
+    path: meta.home.path,
+    canonical: meta.home.canonical,
+    image: meta.home.image,
+    robots: meta.home.robots,
+    alternates: meta.home.alternates,
+  });
 }
-
-const schemaData = {
-  "@context": "https://schema.org",
-  "@type": schema.type,
-  url: "https://" + baseURL,
-  logo: schema.logo,
-  name: schema.name,
-  description: schema.description,
-  email: schema.email,
-  sameAs: Object.values(social).filter(Boolean),
-};
 
 export default function RootLayout({
   children,
@@ -95,66 +28,130 @@ export default function RootLayout({
 }>) {
   return (
     <Flex
+      suppressHydrationWarning
       as="html"
       lang="en"
-      fillHeight
-      background="page"
-      data-neutral={style.neutral}
-      data-brand={style.brand}
-      data-accent={style.accent}
-      data-border={style.border}
-      data-theme={style.theme}
-      data-solid={style.solid}
-      data-solid-style={style.solidStyle}
-      data-surface={style.surface}
-      data-transition={style.transition}
-      data-scaling={style.scaling}
+      fillWidth
       className={classNames(
-        primary.variable,
-        code.variable,
-        secondary ? secondary.variable : "",
-        tertiary ? tertiary.variable : "",
+        fonts.heading.variable,
+        fonts.body.variable,
+        fonts.label.variable,
+        fonts.code.variable,
       )}
     >
+      <Schema
+        as="webPage"
+        baseURL={baseURL}
+        title={meta.home.title}
+        description={meta.home.description}
+        path={meta.home.path}
+      />
       <head>
         <script
-          type="application/ld+json"
+          id="theme-init"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schemaData),
+            __html: `
+              (function() {
+                try {
+                  const root = document.documentElement;
+                  
+                  // Set defaults from config
+                  const config = ${JSON.stringify({
+                    theme: style.theme,
+                    brand: style.brand,
+                    accent: style.accent,
+                    neutral: style.neutral,
+                    solid: style.solid,
+                    'solid-style': style.solidStyle,
+                    border: style.border,
+                    surface: style.surface,
+                    transition: style.transition,
+                    scaling: style.scaling,
+                    'viz-style': dataStyle.variant,
+                  })};
+                  
+                  // Apply default values
+                  Object.entries(config).forEach(([key, value]) => {
+                    root.setAttribute('data-' + key, value);
+                  });
+                  
+                  // Resolve theme
+                  const resolveTheme = (themeValue) => {
+                    if (!themeValue || themeValue === 'system') {
+                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    }
+                    return themeValue;
+                  };
+                  
+                  // Apply saved theme or use config default
+                  const savedTheme = localStorage.getItem('data-theme');
+                  // Only override with system preference if explicitly set to 'system'
+                  const resolvedTheme = savedTheme ? resolveTheme(savedTheme) : config.theme === 'system' ? resolveTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : config.theme;
+                  root.setAttribute('data-theme', resolvedTheme);
+                  
+                  // Apply any saved style overrides
+                  const styleKeys = Object.keys(config);
+                  styleKeys.forEach(key => {
+                    const value = localStorage.getItem('data-' + key);
+                    if (value) {
+                      root.setAttribute('data-' + key, value);
+                    }
+                  });
+                } catch (e) {
+                  console.error('Failed to initialize theme:', e);
+                  document.documentElement.setAttribute('data-theme', 'dark');
+                }
+              })();
+            `,
           }}
         />
       </head>
-      <ToastProvider>
-        <Column as="body" fillWidth  margin="0" padding="0">
+      <Providers>
+        <Column as="body" background="page" fillWidth margin="0" padding="0">
           <Background
             position="absolute"
             mask={{
-              x: 100,
-              y: 0,
-              radius: 100,
+              x: effects.mask.x,
+              y: effects.mask.y,
+              radius: effects.mask.radius,
+              cursor: effects.mask.cursor,
             }}
             gradient={{
-              display: true,
-              x: 100,
-              y: 60,
-              width: 70,
-              height: 50,
-              tilt: -40,
-              opacity: 90,
-              colorStart: "accent-background-strong",
-              colorEnd: "page-background",
+              display: effects.gradient.display,
+              opacity: effects.gradient.opacity as opacity,
+              x: effects.gradient.x,
+              y: effects.gradient.y,
+              width: effects.gradient.width,
+              height: effects.gradient.height,
+              tilt: effects.gradient.tilt,
+              colorStart: effects.gradient.colorStart,
+              colorEnd: effects.gradient.colorEnd,
+            }}
+            dots={{
+              display: effects.dots.display,
+              opacity: effects.dots.opacity as opacity,
+              size: effects.dots.size as SpacingToken,
+              color: effects.dots.color,
             }}
             grid={{
-              display: true,
-              opacity: 100,
-              width: "0.25rem",
-              color: "neutral-alpha-medium",
-              height: "0.25rem",
+              display: effects.grid.display,
+              opacity: effects.grid.opacity as opacity,
+              color: effects.grid.color,
+              width: effects.grid.width,
+              height: effects.grid.height,
+            }}
+            lines={{
+              display: effects.lines.display,
+              opacity: effects.lines.opacity as opacity,
+              size: effects.lines.size as SpacingToken,
+              thickness: effects.lines.thickness,
+              angle: effects.lines.angle,
+              color: effects.lines.color,
             }}
           />
           {children}
         </Column>
-      </ToastProvider>
+      </Providers>
     </Flex>
   );
 }

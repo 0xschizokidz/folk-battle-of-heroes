@@ -1,68 +1,261 @@
-# Once UI for Next.js
+# Folk Battle of Heroes - Blockchain Trading Card Game
 
-A thoughtfully crafted design system that eliminates complexity while maximizing flexibility.
+🎮 **A blockchain-powered trading card game** built with Next.js 14 and Once UI System. Collect, trade, and battle with hero NFT cards, earn ERC20 tokens, and compete against AI opponents in an immersive fantasy world!
 
+Folk Battle of Heroes is a comprehensive trading card game where players collect, trade, and battle with hero NFT cards, each with unique abilities, stats, and rarity levels, while earning cryptocurrency rewards through gameplay and trading.
 
-![Once UI](public/images/cover.jpg)
+## ✨ Features
 
-# Features
+### 🎯 Core Gameplay
+- **Trading Card Game**: Collect, trade, and battle with hero cards
+- **Turn-based Combat**: Strategic card-based battles with AI opponents
+- **9 Unique Heroes**: Choose from Mages, Tanks, and Assassins, each with unique stats
+- **Dynamic Card System**: Draw and play cards with visual effects
+- **Card Collection**: Build your deck and discover rare heroes
+- **Immersive Experience**: Sound effects and smooth animations
+- **Responsive Design**: Beautiful UI that works on all devices
+- **Real-time Feedback**: Turn timers and visual battle effects
 
-Start building your Next.js app in minutes with: 
-* **A robust token and style system** that simplifies customization and ensures consistency. 
-* **A copy-and-paste component library** that integrates seamlessly into your project.
-* **Interactive documentation** to apply your branding and set component properties.
+### ⛓️ Blockchain Integration
+- **NFT Hero Cards**: Each hero is a unique tradeable NFT with verifiable ownership
+- **ERC20 Game Token**: Earn and spend in-game tokens for card packs and trading
+- **Trading Marketplace**: Buy, sell, and trade hero NFT cards with other players
+- **Card Rarity System**: Common, rare, epic, and legendary cards with different values
+- **True Ownership**: Your card collection and tokens are stored on the blockchain
+- **Play-to-Earn**: Earn tokens through victories, tournaments, and trading
 
-# Demo
-[demo.once-ui.com](https://demo.once-ui.com)
+### Hero Classes
 
-![Once UI](public/images/demo.png)
+#### 🔥 Mages
+- **Pyromancer**: High attack power with burning effects (120 HP, 75 ATK)
+- **Frost Mage**: Balanced stats with freezing abilities (140 HP, 65 ATK)
+- **Thunder Sorcerer**: Lightning-fast attacks with shock effects (130 HP, 80 ATK)
 
-# Getting started
-Clone the starter template from GitHub.
+#### 🛡️ Tanks
+- **Titanus**: Massive health pool with taunting abilities (300 HP, 50 ATK)
+- **Fortress Knight**: Heavy defense with fortification skills (270 HP, 45 ATK)
+- **Colossus**: Ultimate tank with crushing blows (290 HP, 50 ATK)
+
+#### ⚔️ Assassins
+- **Assassin's Blade**: Glass cannon with devastating attacks (100 HP, 110 ATK)
+- **Dread Hunter**: Balanced assassin with marking abilities (130 HP, 85 ATK)
+- **Blight**: Poison-based damage over time (120 HP, 80 ATK)
+
+### Game Mechanics
+- **Card Drawing**: Maximum 3 cards per player
+- **Turn Timer**: 10-second turns for strategic decision making
+- **Visual Effects**: Smooth animations, damage flashes, and tilt effects
+- **Sound Effects**: Immersive audio for drawing, attacking, and victory
+- **Game Statistics**: Track damage dealt, cards drawn, and turns taken
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn package manager
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd FBoH-once-ui
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:3000` (or the port shown in terminal)
+
+### Build for Production
+
 ```bash
-git clone https://github.com/once-ui-system/nextjs-starter.git
+# Build the application
+npm run build
+
+# Start production server
+npm start
 ```
 
-You can also deploy it directly to Vercel.
+## 🛠️ Tech Stack
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fnextjs-starter&redirect-url=https%3A%2F%2Fonce-ui.com%2Fdocs%2F)
+### Frontend
+- **Framework**: Next.js 14 with App Router
+- **UI Library**: Once UI System (@once-ui-system/core)
+- **Language**: TypeScript
+- **Styling**: CSS Modules + Once UI theming
+- **Animations**: Framer Motion
+- **Audio**: use-sound library
+- **State Management**: React useReducer + useState
 
+### Blockchain (Coming Soon)
+- **Smart Contracts**: Solidity for ERC20 tokens and ERC721 NFTs
+- **Web3 Integration**: ethers.js or web3.js for blockchain interaction
+- **Wallet Connection**: MetaMask and WalletConnect support
+- **Network**: Ethereum mainnet/testnet (configurable)
+- **IPFS**: Decentralized storage for NFT metadata and images
 
-View the step-by-step guide at [once-ui.com/docs](https://once-ui.com/docs).
+## 📁 Project Structure
 
-# Documentation
-[once-ui.com/docs](https://once-ui.com/docs)
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── Battle.tsx          # Main battle component (advanced)
+│   │   ├── Battle2.tsx         # Alternative battle implementation
+│   │   ├── Battle.css          # Battle-specific styles
+│   │   ├── gameReducer.ts      # Game state management
+│   │   └── data/
+│   │       └── heroes.ts       # Hero definitions and data
+│   ├── layout.tsx              # Root layout with Once UI setup
+│   ├── page.tsx                # Home page with UI showcase
+│   └── globals.css             # Global styles
+├── once-ui.config.js           # Once UI configuration
+└── public/
+    ├── images/                 # Hero card images
+    └── sounds/                 # Game audio effects
+```
 
-# Authors
-Connect with us!
+## 🎯 How to Play
 
-Lorant One: [Site](https://lorant.one), [Threads](https://www.threads.net/@lorant.one), [LinkedIn](https://www.linkedin.com/in/lorant-one/)  
-Zsofia Komaromi: [Site](https://zsofia.pro), [Threads](https://www.threads.net/@zsofia_kom), [LinkedIn](https://www.linkedin.com/in/zsofiakomaromi/)
+### Current Gameplay
+1. **Start Battle**: Click "Start Battle" to begin a new game
+2. **Draw Cards**: Each player starts by drawing hero cards (max 3)
+3. **Strategic Combat**: 
+   - Choose which hero to attack with
+   - Target enemy heroes strategically
+   - Manage your turn timer (10 seconds)
+4. **Victory Conditions**: Defeat all enemy heroes to win
+5. **Game Over**: The game ends when one side has no heroes with health remaining
 
-# Get involved
-- Join the [Design Engineers Club](https://discord.com/invite/5EyAQ4eNdS) on Discord to connect with designers, developers and share your projects.
-- Report a [bug](https://github.com/once-ui-system/nextjs-starter/issues/new?labels=bug&template=bug_report.md).
-- Submit a [feature request](https://github.com/once-ui-system/nextjs-starter/issues/new?labels=feature%20request&template=feature_request.md).
+### Future Blockchain Features
+1. **Connect Wallet**: Link your MetaMask or compatible wallet
+2. **Mint/Buy Heroes**: Acquire hero NFT cards from the marketplace
+3. **Earn Tokens**: Win battles to earn ERC20 game tokens
+4. **Trade Cards**: Buy and sell hero NFTs with other players
+5. **Stake & Earn**: Stake tokens for additional rewards
 
-# License
+## 🎨 Customization
 
-Distributed under the MIT License. See `LICENSE.txt` for more information.
+### Adding New Heroes
 
-# Sponsors
+Edit `src/app/components/data/heroes.ts`:
 
-[github.com/sponsors/once-ui-system](https://github.com/sponsors/once-ui-system)
+```typescript
+export const allHeroes: Hero[] = [
+  {
+    id: 10,
+    name: "Your Hero",
+    health: 150,
+    maxHealth: 150,
+    attackPower: 70,
+    defensePower: 30,
+    specialAbility: {
+      name: "Special Move",
+      cooldown: 3,
+      damage: 85,
+    },
+    cooldown: 0,
+    statusEffect: "Custom Effect",
+    image: "/images/your-hero.png",
+  },
+  // ... existing heroes
+];
+```
 
-Become a sponsor and help us continue to develop and maintain this project.
+### Blockchain Configuration
+- Smart contract addresses in environment variables
+- Network configuration for different chains
+- Token economics and reward structures
 
-# Once UI for Figma
+### Theming
 
-Once UI is also available for Figma.  
-Design and prototype entire products from scratch in hours. Use the same tokens and components as the Next.js design system.
+Customize the game's appearance in `once-ui.config.js`:
 
-Start designing: [once-ui.com/figma](https://once-ui.com/figma)
+```javascript
+const config = {
+  // Modify colors, fonts, and visual effects
+  style: {
+    theme: 'dark', // or 'light'
+    colors: {
+      // Custom color palette
+    }
+  }
+};
+```
 
-# Once UI Pro
+## 🚀 Available Scripts
 
-Take your project further with Once UI Pro. Get access to complete templates, fully designed pages, and modular blocks that make building apps even faster.
+### Development
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run type-check` - Run TypeScript compiler
 
-Explore Pro: [once-ui.com/pro](https://once-ui.com/pro)
+### Blockchain (Coming Soon)
+- `npm run compile` - Compile smart contracts
+- `npm run deploy` - Deploy contracts to network
+- `npm run test:contracts` - Run smart contract tests
+
+## 🗺️ Roadmap
+
+### Phase 1: Core Game ✅
+- [x] Turn-based battle system
+- [x] Hero selection and stats
+- [x] Card drawing mechanics
+- [x] AI opponent
+
+### Phase 2: Blockchain Integration 🚧
+- [ ] ERC20 game token contract
+- [ ] ERC721 hero NFT contract
+- [ ] Wallet connection
+- [ ] Token rewards system
+
+### Phase 3: Marketplace 📋
+- [ ] NFT trading platform
+- [ ] Auction system
+- [ ] Rarity and pricing mechanics
+- [ ] Community features
+
+## ⚠️ Known Issues
+
+- Image optimization warnings (using `<img>` instead of Next.js `<Image />`)
+- Git submodules for contracts (frontend-only project)
+- Blockchain features are in development
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Smart Contract Development
+- Follow Solidity best practices
+- Include comprehensive tests
+- Document gas optimization strategies
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- **Once UI System** - For the beautiful component library
+- **Next.js** - For the robust React framework
+- **Framer Motion** - For smooth animations
+- **Fantasy Art Assets** - For the hero card imagery
+
+---
+
+**Enjoy the battle! ⚔️🎮**

@@ -1,0 +1,131 @@
+/* General styles for the battle page */
+
+  .turn-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .card {
+    background-color: #ffffff00; /* Transparent background */
+    padding: 1px;
+    margin: 1px;
+    border-radius: 1px;
+    text-align: center;
+    width: 200px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  
+
+  .card img {
+    width: auto;
+    height: auto;
+    max-width: 100%; /* Optional: makes sure it doesn’t overflow the container */
+    display: block;  /* Removes bottom whitespace caused by inline images */
+    margin-bottom: 1px;
+  }
+  
+  .health-bar {
+    width: 100%;
+    background-color: #ddd; /* Light gray */
+    border-radius: 5px;
+    height: 10px;
+    margin-bottom: 1px;
+  }
+  
+  .health-bar-fill {
+    height: 100%;
+    background-color: green; /* Green fill for health */
+    border-radius: 5px;
+  }
+
+  .game-over-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    z-index: 999;
+    color: white;
+  }
+
+  .card-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 200px; /* Ensure space for cards */
+  }
+
+  .start-game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    z-index: 999;
+    color: white;
+  }
+  
+  .card-enter {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  
+  .card-enter-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .attack-animation {
+    animation: attackPulse 0.5s ease-out;
+  }
+  
+  @keyframes attackPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+
+.card.damage-flash {
+  animation: damageImpact 0.4s ease;
+  will-change: transform, background-color;
+}
+
+@keyframes damageImpact {
+  0% {
+    transform: scale(1) translateX(0);
+    background-color: rgba(255, 0, 0, 0.6);
+  }
+  20% {
+    transform: scale(1.05) translateX(-5px);
+  }
+  40% {
+    transform: scale(0.98) translateX(5px);
+  }
+  60% {
+    transform: scale(1.03) translateX(-3px);
+  }
+  80% {
+    transform: scale(1) translateX(3px);
+  }
+  100% {
+    transform: scale(1) translateX(0);
+    background-color: transparent;
+  }
+}
